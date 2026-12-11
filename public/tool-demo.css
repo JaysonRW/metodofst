@@ -1,0 +1,54 @@
+.toolDemoTrigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+ background:#be8d4110;border:1px solid #c39a5959;border-radius:9px;
+ padding:7px 10px;color:#f5d9a4;font:650 .84rem/1.3 var(--body);cursor:pointer;
+}
+.toolDemoTrigger svg{width:19px;height:19px;flex:none}
+.toolDemoTrigger:hover,.toolDemoTrigger:focus-visible{background:#be8d4128;border-color:#ecc47d}
+.fst-demo-open,.fst-demo-open body{overflow:hidden}
+.fstToolDemo{
+ color:#f6eee0;background:#101011;border:1px solid #ba925c7d;border-radius:25px;
+ padding:0;width:min(950px,calc(100% - 34px));max-width:none;max-height:calc(100dvh - 30px);
+ margin:auto;overscroll-behavior:contain;overflow:auto;box-shadow:0 28px 120px #000b;
+}
+.fstToolDemo::backdrop{background:#090909d4;backdrop-filter:blur(7px)}
+.demoShell{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#302319 0%,#151412 55%,#101011 90%)}
+.demoBackdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.31;pointer-events:none;mask-image:radial-gradient(ellipse,#000 0%,#000 46%,transparent 94%)}
+.demoHeader,.demoFooter{position:relative;z-index:1;padding-inline:clamp(15px,4.2vw,44px)}
+.demoHeader{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-top:clamp(17px,3.3vw,36px)}
+.demoEyebrow{margin:0 0 8px;display:flex;align-items:center;gap:8px;color:#e7bd81;font:550 clamp(.59rem,1.2vw,.71rem)/1.45 var(--mono);letter-spacing:.09em}
+.demoEyebrow span{width:6px;height:6px;border-radius:50%;background:#edbd72;box-shadow:0 0 12px #e3a750}
+.demoHeader h2{font-size:clamp(1.7rem,4.8vw,3.6rem);line-height:1.02;margin:0;color:#fff6e8}
+.demoLead{color:#e0cdb1;font:500 clamp(.85rem,1.6vw,1rem)/1.35 var(--body);margin:8px 0 0}
+.demoClose{width:44px;height:44px;flex:none;display:grid;place-items:center;color:#f8dfb3;background:#171513e8;border:1px solid #bc935c70;border-radius:10px;cursor:pointer}
+.demoClose svg{width:22px;height:22px}
+.fstToolDemo button:focus-visible,.toolDemoTrigger:focus-visible{outline:2px solid #fac583;outline-offset:3px}
+.demoStage{position:relative;perspective:1050px;padding:clamp(18px,3vw,33px) 4.4% clamp(27px,4.5vw,55px);isolation:isolate}
+.demoStage::before{content:"";position:absolute;z-index:-1;inset:15% 5% 1%;background:radial-gradient(ellipse at 49% 85%,#c2843838,transparent 64%);pointer-events:none}
+.demoLaptop{position:relative;margin:auto;width:min(100%,640px,calc(154dvh - 280px));min-width:min(100%,270px);transform-style:preserve-3d;transform:rotateY(-5deg) rotateX(2deg)}
+.fstToolDemo[open] .demoLaptop{animation:fst-demo-pop 850ms cubic-bezier(.19,.85,.24,1) both}
+.demoLid{position:relative;z-index:1;padding:3.2% 2% 3%;border-radius:clamp(8px,2vw,17px);border:1px solid #d0b185a8;background:linear-gradient(146deg,#625246 0%,#252321 5%,#121215 65%,#665344 100%);box-shadow:0 0 0 2px #191818,0 22px 55px #0009}
+.demoCamera{position:absolute;top:2%;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#d9b48778}
+.demoBezelMark{position:absolute;left:0;bottom:.25%;width:100%;text-align:center;color:#c8a675;font:600 clamp(5px,1vw,8px)/1.4 var(--mono);letter-spacing:.22em}
+.demoDisplay{aspect-ratio:16/9;background:#100f0f;border:1px solid #77624788;border-radius:4px;overflow:hidden}
+.demoPlaceholder,.demoDisplay>img,.demoDisplay>video{position:relative;display:block;width:100%;height:100%;object-fit:contain;background:#101012}
+.demoPlaceholder svg{display:block;width:100%;height:100%}
+.demoScreenLabel{position:absolute;top:5%;left:3%;color:#f4dcaa;background:#151310ee;border:1px solid #c6a16259;padding:4px 7px;font:600 clamp(.42rem,1vw,.68rem)/1.2 var(--mono);letter-spacing:.12em;border-radius:3px}
+.demoDeck{position:absolute;z-index:2;top:99.5%;left:-3.5%;width:107%;height:26%;border:1px solid #ba9a73ae;border-radius:0 0 12px 12px;background:linear-gradient(153deg,#755f4e,#292625 34%,#100f11 57%,#4e4035 97%);transform-origin:top;transform:rotateX(72deg);box-shadow:0 8px 22px #0009}
+.demoKeyboard{position:absolute;inset:9% 10% 41%;border-radius:5px;background:repeating-linear-gradient(0deg,transparent 0 12%,#554635 12% 16%),repeating-linear-gradient(90deg,#101011 0 5%,#554635 5% 6%);border:1px solid #5d4c40}
+.demoTrackpad{position:absolute;top:67%;width:25%;height:24%;left:37.5%;border:1px solid #ad947377;border-radius:3px}
+.demoLip{position:absolute;z-index:3;left:-4%;width:108%;top:109%;height:2.4%;border-radius:1px 1px 55% 55%;background:linear-gradient(#b49775,#3a322b 58%,#151413);box-shadow:0 8px 14px #000c;pointer-events:none}
+.demoFooter{padding-bottom:clamp(16px,3.3vw,31px);text-align:center}
+.demoNote{margin:0 0 13px;color:#dccbb1;font:500 .76rem/1.4 var(--mono)}
+.demoPicker{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.demoPicker button{min-height:44px;padding:6px 11px;color:#efe1cd;background:#171616;border:1px solid #6a543d;border-radius:8px;font:650 .83rem/1.15 var(--body);cursor:pointer}
+.demoPicker button:hover{border-color:#e7b66c}
+.demoPicker button[aria-pressed="true"]{background:linear-gradient(140deg,#f3dcaa,#bd914f);color:#17130c;border-color:#f5d89e}
+@keyframes fst-demo-pop{from{opacity:0;transform:translate3d(0,85px,-210px) rotateX(30deg) rotateY(-25deg) scale(.76)}to{opacity:1;transform:rotateY(-5deg) rotateX(2deg)}}
+@media(max-width:560px){
+ .fstToolDemo{width:calc(100% - 18px);border-radius:16px}
+ .demoStage{padding-inline:6%;padding-bottom:clamp(27px,7.5vw,44px)}
+ .demoLaptop{transform:none}
+ .demoPicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.fstToolDemo[open] .demoLaptop{animation:none;transform:none}}

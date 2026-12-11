@@ -3,8 +3,9 @@
 <meta name="description" content="Método FST: treinamento em leitura de mercado, gestão de risco e simulador para quem tem pouco tempo de tela.">
 <meta name="theme-color" content="#101112"><meta name="robots" content="noindex,noarchive"><title>Método FST | O mercado não precisa de um segundo expediente</title>
 <link rel="preload" href="./assets/syne-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./assets/bronze.webp" as="image"><link rel="icon" href="./assets/fst.webp"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./portal.css"><link rel="stylesheet" href="./metodo.css"><link rel="stylesheet" href="./flow.css"><link rel="stylesheet" href="./replay.css"><link rel="stylesheet" href="./ecosistema.css"><link rel="stylesheet" href="./continuum.css"><link rel="stylesheet" href="./tool-panels.css"><link rel="stylesheet" href="./faq-fibonacci.css"><link rel="stylesheet" href="./typography.css"><link rel="stylesheet" href="./buttons.css">
+<link rel="stylesheet" href="./offers.css"><link rel="stylesheet" href="./tool-demo.css">
 <script defer src="./assets/gsap.min.js"></script><script defer src="./assets/ScrollTrigger.min.js"></script><script defer src="./assets/lenis.min.js"></script><script defer src="./main.js"></script><script defer src="./metodo.js"></script><script defer src="./flow.js"></script><script defer src="./continuum.js"></script>
-<script defer src="./buttons.js"></script>
+<script defer src="./buttons.js"></script><script type="module" src="./tool-demo.js"></script>
 </head><body>
 <a class="skip" href="#apresentacao">Pular para o conteúdo</a>
 <div class="readline" aria-hidden="true"></div>
@@ -37,7 +38,7 @@
 <div class="heroCopy"><p class="eyebrow"><i></i> TREINAMENTO EM LEITURA DE MERCADO</p>
 <h1 id="headline" tabindex="-1">O mercado<br>não precisa de um<br><em>segundo expediente.</em></h1>
 <p class="lead">Pra quem trabalha, tem pouco tempo de tela e quer aprender a ler o gráfico, entender o risco e praticar antes de pensar em uma operação.</p>
-<div class="actions"><a class="btn primary" href="#metodo">Conhecer o método<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn secondary" href="#laboratorio">Ver a demonstração<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 5 5-5 5"/></svg></a></div>
+<div class="actions"><a class="btn primary" href="#acesso">Ver opções de acesso<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn secondary" href="#laboratorio">Ver a demonstração<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 5 5-5 5"/></svg></a></div>
 </div></div>
 <div class="wrap heroFoot"><span>LEITURA <i></i> RISCO <i></i> PRÁTICA</span><a href="#metodo"><span class="scroll-icon" aria-hidden="true"></span> Role para explorar</a></div>
 </section></div>
@@ -116,19 +117,31 @@
 <ul id="tool-cards" class="methodRail" tabindex="0" aria-label="Ferramentas FST" aria-describedby="tools-instructions" data-lenis-prevent-wheel>
 <li class="methodCard toolCard tool-lite" data-label="Atlas Lite" data-current="true">
  <article aria-labelledby="tool-title-1">
-  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-lite.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Leitura de contexto</span></div><div class="toolCopy"><p class="eyebrow">Leitura visual</p><p class="toolName">Atlas Lite</p><h3 id="tool-title-1">Enxergue o contexto do gráfico.</h3><p class="toolDescription">Um recurso de leitura visual para quem quer se situar no gráfico. Consulte os requisitos da sua plataforma antes de contratar.</p></div>
+  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-lite.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Leitura de contexto</span></div><div class="toolCopy"><p class="eyebrow">Leitura visual</p><p class="toolName">Atlas Lite</p><h3 id="tool-title-1">Enxergue o contexto do gráfico.</h3><p class="toolDescription">Um recurso de leitura visual para quem quer se situar no gráfico. Consulte os requisitos da sua plataforma antes de contratar.</p><div class="toolOffer">
+   <button class="btn primary toolBuy" type="button" disabled>Adquirir Atlas Lite<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
+   <button class="toolDemoTrigger" type="button" data-tool-demo="lite" aria-haspopup="dialog" aria-controls="fst-tool-demo" aria-label="Assistir à demo: Atlas Lite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" stroke-linejoin="round"/></svg>Assistir à demo</button>
+  </div></div>
  </article></li>
 <li class="methodCard toolCard tool-pulso" data-label="Pulso">
  <article aria-labelledby="tool-title-2">
-  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-pulso.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Ritmo do mercado</span></div><div class="toolCopy"><p class="eyebrow">Observação de momentum</p><p class="toolName">Pulso</p><h3 id="tool-title-2">Observe o ritmo do preço.</h3><p class="toolDescription">Um apoio para observar quando o preço ganha ou perde ritmo. Não substitui sua análise nem indica o resultado de uma operação.</p></div>
+  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-pulso.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Ritmo do mercado</span></div><div class="toolCopy"><p class="eyebrow">Observação de momentum</p><p class="toolName">Pulso</p><h3 id="tool-title-2">Observe o ritmo do preço.</h3><p class="toolDescription">Um apoio para observar quando o preço ganha ou perde ritmo. Não substitui sua análise nem indica o resultado de uma operação.</p><div class="toolOffer">
+   <button class="btn primary toolBuy" type="button" disabled>Adquirir Pulso<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
+   <button class="toolDemoTrigger" type="button" data-tool-demo="pulso" aria-haspopup="dialog" aria-controls="fst-tool-demo" aria-label="Assistir à demo: Pulso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" stroke-linejoin="round"/></svg>Assistir à demo</button>
+  </div></div>
  </article></li>
 <li class="methodCard toolCard tool-pro" data-label="Atlas Pro">
  <article aria-labelledby="tool-title-3">
-  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-pro.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Análise de contexto</span></div><div class="toolCopy"><p class="eyebrow">Análise avançada</p><p class="toolName">Atlas Pro</p><h3 id="tool-title-3">Aprofunde a leitura do contexto.</h3><p class="toolDescription">Uma ferramenta para quem quer aprofundar a análise do mercado. Confira o que está incluído na versão que pretende usar.</p></div>
+  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-pro.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Análise de contexto</span></div><div class="toolCopy"><p class="eyebrow">Análise avançada</p><p class="toolName">Atlas Pro</p><h3 id="tool-title-3">Aprofunde a leitura do contexto.</h3><p class="toolDescription">Uma ferramenta para quem quer aprofundar a análise do mercado. Confira o que está incluído na versão que pretende usar.</p><div class="toolOffer">
+   <button class="btn primary toolBuy" type="button" disabled>Adquirir Atlas Pro<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
+   <button class="toolDemoTrigger" type="button" data-tool-demo="pro" aria-haspopup="dialog" aria-controls="fst-tool-demo" aria-label="Assistir à demo: Atlas Pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" stroke-linejoin="round"/></svg>Assistir à demo</button>
+  </div></div>
  </article></li>
 <li class="methodCard toolCard tool-vetor" data-label="Vetor">
  <article aria-labelledby="tool-title-4">
-  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-vetor.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Fluxo conceitual</span></div><div class="toolCopy"><p class="eyebrow">Automação</p><p class="toolName">Vetor</p><h3 id="tool-title-4">Veja onde entra a automação.</h3><p class="toolDescription">Uma ferramenta opcional, separada do treinamento. Automatizar não elimina perdas nem dispensa supervisão ou conhecimento do risco.</p></div>
+  <div class="toolIllustration" aria-hidden="true"><img src="./assets/panel-vetor.svg" alt="" width="780" height="260" decoding="async"><span class="chartCaption"><i></i>Fluxo conceitual</span></div><div class="toolCopy"><p class="eyebrow">Automação</p><p class="toolName">Vetor</p><h3 id="tool-title-4">Veja onde entra a automação.</h3><p class="toolDescription">Uma ferramenta opcional, separada do treinamento. Automatizar não elimina perdas nem dispensa supervisão ou conhecimento do risco.</p><div class="toolOffer">
+   <button class="btn primary toolBuy" type="button" disabled>Adquirir Vetor<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></button>
+   <button class="toolDemoTrigger" type="button" data-tool-demo="vetor" aria-haspopup="dialog" aria-controls="fst-tool-demo" aria-label="Assistir à demo: Vetor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" stroke-linejoin="round"/></svg>Assistir à demo</button>
+  </div></div>
  </article></li>
 </ul>
 <div class="methodPosition" hidden><span class="methodIndex" aria-live="polite" aria-atomic="true">Atlas Lite · 1 de 4</span><span class="methodProgress" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
@@ -142,12 +155,53 @@
 <details name="fst-faq"><summary><span class="fibLevelTag" aria-hidden="true"><b>61,8%</b><small>NÍVEL 04</small></span><span class="fibQuestion">O método promete renda extra?</span><span class="fibToggle" aria-hidden="true"></span></summary><p>Não. O Método FST é educacional. Não oferece recomendação de investimento, não garante lucro e não substitui sua própria avaliação de risco.</p></details>
 <div class="fibEnd" aria-hidden="true"><span class="fibLevelTag"><b>100%</b></span><span class="fibEndLine"></span></div></div></div></section>
 <div class="flowJoin flowTo-access"><div class="wrap"><a href="#acesso" class="flowNext"><span>Próximo passo</span><strong>Conhecer a Academia FST</strong></a></div></div>
-<section class="access section flowAccess candleChapter chapterAccess" id="acesso"><div class="wrap accessBox reveal">
-<p class="eyebrow"><i></i> ACADEMIA FST</p><h2>Seu tempo é curto.<br><em>Seu estudo pode ter direção.</em></h2><p class="accessText">Aulas em vídeo, materiais de apoio e exercícios em simulador. Comece entendendo a proposta e veja se ela faz sentido para a sua rotina.</p>
-<div class="actions"><a class="btn primary" href="https://www.instagram.com/metodofst/" target="_blank" rel="noopener noreferrer">Conhecer no Instagram<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a class="btn secondary" href="#laboratorio">Ver o replay didático<svg class="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 5 5-5 5"/></svg></a></div>
-</div></section>
+<section class="access section flowAccess candleChapter chapterAccess offerSection" id="acesso" aria-labelledby="offers-title">
+ <div class="wrap accessBox reveal">
+  <p class="eyebrow"><i></i> OPÇÕES DE ACESSO</p>
+  <h2 id="offers-title">Seu tempo é curto.<br><em>Seu estudo pode ter direção.</em></h2>
+  <p class="accessText">Quer estruturar seu estudo do mercado ou começar organizando a rotina? Escolha o material que faz sentido agora.</p>
+  <div class="offers">
+   <article class="offerCard offerCard--flagship" aria-labelledby="offer-course">
+    <div class="offerTop"><span class="offerTag">Treinamento completo</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26h26M8 8v15m8-19v18m8-14v16"/><path d="M6 12h4v7H6zm8-3h4v6h-4zm8 4h4v7h-4z"/></svg></div>
+    <h3 id="offer-course">Método FST</h3>
+    <p class="offerDescription">Para quem quer aprender a ler o gráfico e entender o risco, mesmo com pouco tempo de tela.</p>
+    <ul><li>Aulas em vídeo na Academia FST</li><li>Materiais de apoio para revisar no seu ritmo</li><li>Exercícios práticos em simulador</li></ul>
+    <p class="offerScope">Ferramentas e configuração da plataforma são vendidas à parte.</p>
+    <div class="offerPrice"><span>Investimento</span><strong>Valor a confirmar</strong></div>
+    <button type="button" class="offerAction offerAction--gold" disabled aria-describedby="offer-status">Entrar na Academia FST</button>
+   </article>
+   <article class="offerCard offerCard--guide" aria-labelledby="offer-guide">
+    <div class="offerTop"><span class="offerTag">Guia prático em PDF</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l6 6v18H8zM19 4v6h6M12 16l2 2 4-5m-6 11h9"/></svg></div>
+    <h3 id="offer-guide">Protocolo Pré-Pregão</h3>
+    <p class="offerDescription">Para quem quer organizar sua preparação antes de abrir o gráfico.</p>
+    <ul><li>Checklist com 7 checagens pré-pregão</li><li>Guia para consultar e reutilizar na rotina</li></ul>
+    <p class="offerScope">Produto avulso. Não inclui aulas nem acesso à Academia.</p>
+    <div class="offerPrice"><span>Investimento</span><strong>Valor a confirmar</strong></div>
+    <button type="button" class="offerAction" disabled aria-describedby="offer-status">Quero o protocolo</button>
+   </article>
+  </div>
+  <p class="offerStatus" id="offer-status"><span aria-hidden="true"></span> Prévia da vitrine. Valores e checkout em preparação.</p>
+ </div>
+</section>
 </div>
 <nav class="flowRail" aria-label="Seções da página" hidden><ol><li><a href="#metodo" aria-label="Método"><span aria-hidden="true">Método</span></a></li><li><a href="#laboratorio" aria-label="Replay"><span aria-hidden="true">Replay</span></a></li><li><a href="#ecossistema" aria-label="Ferramentas"><span aria-hidden="true">Ferramentas</span></a></li><li><a href="#duvidas" aria-label="Dúvidas"><span aria-hidden="true">Dúvidas</span></a></li><li><a href="#acesso" aria-label="Academia"><span aria-hidden="true">Academia</span></a></li></ol></nav>
 </main>
 <footer class="footer candleChapter chapterFooter"><div class="wrap footerInner"><a class="brand" href="#topo"><img src="./assets/fst.webp" alt="" width="54" height="54"><span>MÉTODO <b>FST</b></span></a><p>Conteúdo educacional. Operações no mercado financeiro envolvem risco de perdas. Resultados em simulação não garantem resultados em operações reais.</p><nav class="socialLinks" aria-label="Redes sociais do Método FST"><a aria-label="Instagram: @metodofst" href="https://www.instagram.com/metodofst/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.7h.01" stroke-width="3"/></svg><span>@metodofst</span></a><a href="https://www.tiktok.com/@fusion.system.tra" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.2a4.6 4.6 0 1 1-4.6-4.6m4.6-7.6a6.7 6.7 0 0 0 6.7 6.7"/></svg><span>TikTok</span></a><a href="https://t.me/metodofst" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 3.3-4 17.4-6-4.2-3.1 3v-5.2L3 12.2l18.7-8.9Zm-13.1 11L17.8 7"/></svg><span>Telegram</span></a></nav></div></footer>
+<dialog class="fstToolDemo" id="fst-tool-demo" aria-labelledby="fst-demo-title" data-lenis-prevent>
+ <div class="demoShell">
+  <svg class="demoBackdrop" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="demo-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0v44" fill="none" stroke="#af946c" stroke-opacity=".22"/></pattern></defs><rect width="1000" height="760" fill="url(#demo-grid)"/><g data-demo-wicks></g></svg>
+  <header class="demoHeader"><div><p class="demoEyebrow"><span></span> ECOSSISTEMA FST / DEMONSTRAÇÃO</p><h2 id="fst-demo-title">Atlas Lite</h2><p class="demoLead" data-demo-lead></p></div><button type="button" class="demoClose" aria-label="Fechar demonstração" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></header>
+  <div class="demoStage">
+   <div class="demoLaptop">
+    <div class="demoLid"><span class="demoCamera" aria-hidden="true"></span><div class="demoDisplay" data-demo-display></div><span class="demoBezelMark" aria-hidden="true">FST</span></div>
+    <div class="demoDeck" aria-hidden="true"><div class="demoKeyboard"></div><div class="demoTrackpad"></div></div><div class="demoLip" aria-hidden="true"></div>
+   </div>
+  </div>
+  <footer class="demoFooter"><p class="demoNote" data-demo-note aria-live="polite">Prévia ilustrativa · Não é uma captura da ferramenta.</p>
+   <div class="demoPicker" role="group" aria-label="Escolher ferramenta">
+    <button type="button" data-demo-pick="lite" aria-pressed="true">Atlas Lite</button><button type="button" data-demo-pick="pulso" aria-pressed="false">Pulso</button><button type="button" data-demo-pick="pro" aria-pressed="false">Atlas Pro</button><button type="button" data-demo-pick="vetor" aria-pressed="false">Vetor</button>
+   </div>
+  </footer>
+ </div>
+</dialog>
 </body></html>

@@ -1,3 +1,4 @@
+import { products } from '../public/tool-demo-content.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -23,8 +24,23 @@ test('Portal uses public assets and all internal anchor targets exist', () => {
     }
   }
 });
-test('both hero CTAs still point to the method and the demo', () => {
-  assert.match(html, /class="btn primary" href="#metodo">Conhecer o método<svg/);
+test('hero CTAs point to access options and the replay demo', () => {
+  assert.match(html, /class="btn primary" href="#acesso">Ver opções de acesso<svg/);
   assert.match(html, /class="btn secondary" href="#laboratorio">Ver a demonstração<svg/);
   assert.ok(html.includes('./buttons.js'));
+});
+
+test('product cards and picker address all four demos', () => {
+  assert.match(html, /<dialog class="fstToolDemo" id="fst-tool-demo" aria-labelledby="fst-demo-title"/);
+  const triggers = [...html.matchAll(/data-tool-demo="([^"]+)"/g)].map(([, key]) => key);
+  const picks = [...html.matchAll(/data-demo-pick="([^"]+)"/g)].map(([, key]) => key);
+  assert.deepEqual(triggers, Object.keys(products));
+  assert.deepEqual(picks, triggers);
+  assert.equal(triggers.length, 4);
+  for (const {image, video, captions} of Object.values(products)) {
+    for (const ref of [image, video, captions].filter(Boolean)) {
+      if (ref.startsWith('./')) assert.ok(existsSync(new URL(ref, publicDir)), ref);
+    }
+  }
+  assert.equal((html.match(/class="btn primary toolBuy" type="button" disabled/g) || []).length, 4);
 });
