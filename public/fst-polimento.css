@@ -1,0 +1,46 @@
+/* Compact, equal-height CTAs and a fixed arrow, independent of card width. */
+#ecossistema .toolOffer{
+ display:flex;flex-flow:row wrap;align-items:center;gap:8px 10px;
+ margin-top:auto;padding-top:clamp(14px,2vw,22px);
+}
+#ecossistema .toolOffer>:is(.toolBuy,.toolDemoTrigger){
+ box-sizing:border-box;display:inline-flex;flex:0 0 auto;width:max-content;max-width:100%;
+ min-height:44px;align-items:center;justify-content:center;gap:8px;padding:7px 12px;
+ border-radius:8px;font:700 .84rem/1.2 var(--body);white-space:nowrap;
+}
+#ecossistema .toolOffer .toolBuy>.btn-icon{width:16px;height:16px;flex:0 0 16px;max-width:16px}
+#ecossistema .toolOffer .toolBuyLabel{white-space:nowrap}
+#ecossistema .toolOffer .toolDemoTrigger>svg{width:17px;height:17px;flex:0 0 17px}
+
+/* Original sculptures and arrows, above the social footer. */
+.fstClosing{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 70% 76%,#48321e65,transparent 66%),#101112;
+}
+.fstClosing::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(90deg,#b88c541d 1px,transparent 1px),linear-gradient(#b88c541d 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(transparent,#000 45%,transparent);
+}
+.fstClosingInner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(12px,3.8vw,48px);padding-block:clamp(12px,2.6vw,36px)}
+.fstClosingCopy .eyebrow{margin-bottom:12px}
+.fstClosingCopy h2{font-size:clamp(1.65rem,3.3vw,3.85rem);line-height:1.03;max-width:15ch}
+.fstClosing .closingArtwork{position:relative;isolation:isolate;aspect-ratio:540/300;width:100%;max-width:470px;justify-self:center;pointer-events:none}
+.fstClosing .closingArrows{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;opacity:.65}
+.fstClosing .closingAnimals{
+ position:absolute;inset:13% 9% 0 9%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);
+ grid-template-rows:minmax(0,1fr);align-items:end;filter:drop-shadow(0 12px 16px #0009);
+ mask-image:linear-gradient(#000 0 79%,transparent 100%);
+}
+.fstClosing .closingAnimals img{
+ width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;filter:saturate(.85);
+ mask-image:linear-gradient(transparent,#000 14%),linear-gradient(90deg,transparent,#000 12%,#000 91%,transparent);
+ mask-composite:intersect;
+}
+.fstClosing .closingBull{object-position:left center}
+.fstClosing .closingBear{object-position:right center;margin-left:-9%;transform:scale(.95);transform-origin:25% 100%}
+@media(max-width:620px){
+ .fstClosingInner{grid-template-columns:1fr;text-align:center;gap:8px;padding-block:24px 6px}
+ .fstClosingCopy h2{max-width:none}
+ .fstClosing .closingArtwork{width:min(100%,350px)}
+}

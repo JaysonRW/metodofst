@@ -44,3 +44,16 @@ test('product cards and picker address all four demos', () => {
   }
   assert.equal((html.match(/class="btn primary toolBuy" type="button" disabled/g) || []).length, 4);
 });
+
+test('tool buy buttons include fixed-size arrow markup and intact labels', () => {
+  assert.equal((html.match(/class="toolBuyLabel">Adquirir [^<]+<\/span><svg class="btn-icon" width="16" height="16"/g) || []).length, 4);
+  assert.ok(html.includes('./fst-polimento.css'));
+});
+
+test('the original bull and bear are together before the social footer', () => {
+  const closing = html.match(/<section class="fstClosing"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(closing);
+  assert.match(closing, /portal-bull\.webp/);
+  assert.match(closing, /portal-bear\.webp/);
+  assert.ok(html.indexOf(closing) < html.indexOf('<footer class="footer'));
+});
