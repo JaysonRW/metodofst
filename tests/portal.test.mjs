@@ -51,9 +51,11 @@ test('tool buy buttons include fixed-size arrow markup and intact labels', () =>
 });
 
 test('the original bull and bear are together before the social footer', () => {
-  const closing = html.match(/<section class="fstClosing"[\s\S]+?<\/section>/)?.[0];
+  const closing = html.match(/<section class="fstFinale"[\s\S]+?<\/section>/)?.[0];
   assert.ok(closing);
   assert.match(closing, /portal-bull\.webp/);
   assert.match(closing, /portal-bear\.webp/);
+  assert.match(closing, /class="finaleChart"/);
+  assert.match(closing, /href="#acesso">Ver opções de acesso/);
   assert.ok(html.indexOf(closing) < html.indexOf('<footer class="footer'));
 });
