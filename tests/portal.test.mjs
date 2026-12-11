@@ -8,7 +8,7 @@ const html = readFileSync(new URL('index.html', publicDir), 'utf8');
 
 test('Portal uses public assets and all internal anchor targets exist', () => {
   const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), m => m[1]));
-  for (const [, ref] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+  for (const [, ref] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
     if (ref.startsWith('#')) assert.ok(ids.has(ref.slice(1)), ref);
     else if (!/^[a-z][a-z0-9+.-]*:/i.test(ref)) {
       assert.ok(!ref.startsWith('/'), ref);
@@ -24,9 +24,9 @@ test('Portal uses public assets and all internal anchor targets exist', () => {
     }
   }
 });
-test('hero CTAs point to access options and the replay demo', () => {
+test('hero CTAs point to access options and the video', () => {
   assert.match(html, /class="btn primary" href="#acesso">Ver opções de acesso<svg/);
-  assert.match(html, /class="btn secondary" href="#laboratorio">Ver a demonstração<svg/);
+  assert.match(html, /class="btn secondary" href="#vsl">Ver a apresentação<svg/);
   assert.ok(html.includes('./buttons.js'));
 });
 
@@ -62,11 +62,27 @@ test('the original bull and bear are together before the social footer', () => {
   assert.ok(html.includes('./fst-fechamento-fluido.css'));
 });
 
-test('mask reveal is limited to the six content sections and preserves heading emphasis', () => {
+test('mask reveal is limited to the content sections and preserves heading emphasis', () => {
   const animated = [...html.matchAll(/<h2 id="([^"]+)" data-title-mask>/g)].map(([, id]) => id);
-  assert.deepEqual(animated, ['method-heading','replay-heading','tools-title','faq-title','offers-title','fst-closing-title']);
+  assert.deepEqual(animated, ['vsl-title','method-heading','replay-heading','tools-title','faq-title','protocolo-title','offers-title','fst-closing-title']);
   assert.match(html, /<em>Prática\.<\/em>/);
   assert.ok(html.includes('./title-reveal.js'));
   assert.ok(html.includes('./title-reveal.css'));
   assert.ok(html.includes('./assets/lenis.min.js'));
+});
+
+test('the native presentation follows the hero without autoplay', () => {
+  const vsl = html.indexOf('<section id="vsl"');
+  assert.ok(vsl > html.indexOf('id="headline"'));
+  assert.ok(vsl < html.indexOf('<section id="metodo"'));
+  assert.match(html, /<video controls playsinline preload="none" width="1920" height="1080" poster=".\/assets\/fst-vsl-capa\.webp"/);
+  assert.match(html, /<source src=".\/assets\/fst-vsl\.mp4" type="video\/mp4"/);
+});
+
+test('the protocol uses its approved cover, example and offer anchor', () => {
+  assert.match(html, /id="protocolo" aria-labelledby="protocolo-title"/);
+  assert.match(html, /class="protocolPhoto" src=".\/assets\/protocolo-capa\.webp"/);
+  assert.match(html, /<details class="protocolSample">/);
+  assert.match(html, /href="#oferta-protocolo">Ver oferta do protocolo/);
+  assert.match(html, /id="oferta-protocolo" aria-labelledby="offer-guide"/);
 });
