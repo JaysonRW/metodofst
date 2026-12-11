@@ -1,0 +1,45 @@
+/* FAQ illustrated as a Fibonacci grid. The ratios are decorative, not market data. */
+.chapterFaq .fibFAQ{position:relative;display:block;max-width:1300px}
+.fibHeading{text-align:center;margin:0 auto clamp(26px,4vw,62px)}
+.fibHeading .eyebrow{justify-content:center;margin-bottom:12px}
+.fibHeading h2{font-size:clamp(2.35rem,5.75vw,5.5rem);line-height:.97;letter-spacing:-.024em}
+.fibBackdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.29;mask-image:linear-gradient(180deg,transparent,#000 26%,#000 76%,transparent)}
+.continuum .chapterFaq .fibLevels{--rail:clamp(132px,17vw,206px);padding:0;border:0;border-radius:0;background:none;position:relative;max-width:1140px;margin:auto;isolation:isolate}
+.fibLevels::before{content:"";position:absolute;left:5px;top:0;bottom:16px;border-left:1px dashed #d9a96e9e;pointer-events:none}
+.continuum .fibLevels details{position:relative;padding:8px 0 8px var(--rail);border:0;overflow:visible;background:transparent}
+.fibLevels details::before{content:"";position:absolute;pointer-events:none;top:0;height:1px;left:calc(var(--rail) - 12px);right:0;background:linear-gradient(90deg,#89674066,#d1a068a3 39%,#a47a4790);box-shadow:0 0 9px #d4a97332}
+.fibLevels details[open]::before{background:linear-gradient(90deg,#ae875557,#eed09b 52%,#a47a4780)}
+.fibLevels details::after{content:"";pointer-events:none;position:absolute;z-index:-1;inset:8px 0 8px var(--rail);border:1px solid #b18b57b3;border-radius:11px;background:radial-gradient(ellipse at 75% 0%,#3c30236b,transparent 72%),#1a1b1beb;box-shadow:0 0 16px #d3a3622e,inset 0 0 21px #d3a36218;opacity:0;transition:opacity .24s ease}
+.fibLevels details[open]::after{opacity:1}
+.continuum .fibLevels summary{min-height:69px;padding:14px clamp(12px,2.1vw,32px);gap:14px;font-size:clamp(1.05rem,1.85vw,1.45rem);color:#f4eee5}
+.continuum .fibLevels summary:hover,.continuum .fibLevels details[open] summary{color:#f8d39c}
+.fibQuestion{flex:1;min-width:0}
+.fibLevelTag{position:absolute;left:0;top:0;transform:translateY(-50%);display:inline-flex;align-items:center;gap:10px;background:#151514;color:#e6b981;padding-right:9px;white-space:nowrap;font:600 .89rem/1.05 var(--mono);pointer-events:none}
+.fibLevelTag::before{content:"";display:block;width:9px;height:9px;background:#d5a669;border-radius:50%;margin-left:1px;flex:none}
+.fibLevelTag b{width:5ch;font-weight:650}
+.fibLevelTag small{font-size:.78rem;color:#c4a180;letter-spacing:.025em}
+.fibLevels details[open] .fibLevelTag::before{background:#ffe3a7;box-shadow:0 0 10px #f1bd76a1}
+.fibToggle{position:relative;display:block;width:22px;height:22px;color:#e1b273;flex:none}
+.fibToggle::before,.fibToggle::after{content:"";position:absolute;top:50%;left:50%;width:17px;height:2px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%)}
+.fibToggle::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .23s ease,opacity .23s ease}
+.fibLevels details[open] .fibToggle::after{transform:translate(-50%,-50%) rotate(0);opacity:0}
+.continuum .fibLevels details>p{padding:0 clamp(12px,2.1vw,32px) 21px;max-width:72ch;color:#e0d6c9;line-height:1.64;margin:0}
+.fibEnd{position:relative;height:16px;pointer-events:none}
+.fibEndLine{position:absolute;top:0;left:calc(var(--rail) - 12px);right:0;height:1px;background:linear-gradient(90deg,#a87c4880,#e0b479bf 50%,#9e764880)}
+@media(max-width:680px){
+ .chapterFaq .fibFAQ{padding-inline:clamp(17px,5vw,25px)}
+ .continuum .chapterFaq .fibLevels{--rail:0px}
+ .fibLevels::before{display:none}
+ .fibLevels details::before,.fibEndLine{left:0}
+ .fibLevels details::after{inset-inline:0}
+ .continuum .fibLevels summary{position:relative;min-height:70px;padding:27px 12px 13px;line-height:1.27}
+ .fibLevels summary .fibLevelTag{top:10px;left:12px;transform:none;background:none;padding:0;gap:6px;font-size:.74rem}
+ .fibLevelTag b{width:auto}
+ .fibLevelTag small{font-size:.68rem}
+ .fibLevelTag::before{width:6px;height:6px}
+ .fibEnd .fibLevelTag{top:10px;font-size:.73rem}
+ .fibBackdrop{opacity:.23}
+}
+@media(prefers-reduced-motion:reduce){
+ .fibLevels details::after,.fibToggle::after{transition:none}
+}

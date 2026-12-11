@@ -1,0 +1,26 @@
+/* The reference artwork becomes real responsive content, not a card screenshot. */
+.toolsCarousel{--card-width:min(810px,max(530px,67cqi))}
+.toolsCarousel .toolCard{--card-accent:#5eb58c;min-height:0;border-color:#96744f6b;border-radius:17px;background:radial-gradient(ellipse at 4% 0%,#76542a3b,transparent 54%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--card-accent),transparent 86%),transparent 65%),#131414}
+.toolsCarousel .tool-pulso{--card-accent:#bd7750}
+.toolsCarousel .tool-pro{--card-accent:#ba8a4e}
+.toolsCarousel .tool-vetor{--card-accent:#509d87}
+.toolsCarousel .toolCard[data-current="true"]{border-color:#c4955b;box-shadow:0 19px 42px #0008,inset 0 1px #f1c87b30}
+.toolsCarousel .toolCard article{align-content:start;grid-template-rows:auto 1fr}
+.toolsCarousel .toolIllustration{margin:clamp(15px,2.6vw,34px) clamp(15px,2.6vw,34px) 0;padding:0;border:1px solid #b4956767;border-radius:13px;aspect-ratio:3/1;background:radial-gradient(ellipse at 65% 66%,color-mix(in srgb,var(--card-accent),transparent 82%),transparent 66%),#111313;box-shadow:inset 0 0 25px #0b0c0cd9;overflow:hidden}
+.toolIllustration img{width:100%;height:100%;display:block;object-fit:contain}
+.chartCaption{position:absolute;top:7%;left:5%;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid #a7835456;border-radius:999px;background:#181918;color:#dfc5a4;font:600 .75rem/1.12 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.chartCaption i{width:5px;height:5px;border-radius:50%;background:var(--card-accent);box-shadow:0 0 8px var(--card-accent)}
+.toolsCarousel .toolCopy{padding:clamp(19px,2.8vw,40px) clamp(21px,3.65vw,54px) clamp(25px,3vw,44px)}
+.toolsCarousel .toolCopy .eyebrow{color:#e2b87f;margin-bottom:12px}
+.toolsCarousel .toolName{font-size:clamp(2.7rem,5.8vw,5rem);color:#faf1e3}
+.toolsCarousel .toolCard h3{font-size:clamp(1.03rem,1.8vw,1.4rem);color:#f7e7d1;margin-top:11px}
+.toolsCarousel .toolDescription{max-width:59ch;color:#ddd1c2;font-size:1rem}
+.toolsCarousel .methodProgress i[data-on="true"]{box-shadow:0 0 11px #e9b96f65}
+@media(max-width:760px){
+ .toolsCarousel{--card-width:min(86cqi,520px)}
+ .toolsCarousel .toolIllustration{aspect-ratio:2.47/1}
+ .toolIllustration img{object-fit:fill}
+ .chartCaption{font-size:.69rem;padding:3px 6px}
+ .toolsCarousel .toolCopy{padding:17px 19px 24px}
+ .toolsCarousel .toolCopy .eyebrow{margin-bottom:10px}
+}

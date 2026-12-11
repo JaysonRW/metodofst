@@ -80,3 +80,21 @@ A versão atual encaminha interessados ao contato direto. Não possui formulári
 - `scripts/serve.mjs`: servidor para desenvolvimento local.
 - `tests/checkout.test.mjs`: proteção de checkout, estados futuros e provedores de vídeo/contato.
 - `VERIFICACAO.md`: verificações realizadas e limites.
+
+## LP Portal (versão atualizada)
+
+A página inicial em `public/index.html` traz a abertura do portal, o replay
+didático, os cards de ferramentas, o FAQ Fibonacci e os CTAs dourados.
+CSS, JavaScript, fontes e imagens são locais; as referências são relativas
+para funcionar também em subpastas no GitHub Pages.
+
+```sh
+npm run dev
+npm test
+npm run build
+npm run preview
+```
+
+O Portal apresenta o curso e as ferramentas sem ativar checkout. A configuração
+comercial anterior fica preservada em `public/site-config.js`; ela não é
+carregada pelo Portal. O fluxo de publicação do repositório continua inalterado.
