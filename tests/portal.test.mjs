@@ -57,5 +57,7 @@ test('the original bull and bear are together before the social footer', () => {
   assert.match(closing, /portal-bear\.webp/);
   assert.match(closing, /class="finaleChart"/);
   assert.match(closing, /href="#acesso">Ver opções de acesso/);
-  assert.ok(html.indexOf(closing) < html.indexOf('<footer class="footer'));
+  assert.ok(html.indexOf(closing) < html.indexOf('<nav class="flowRail"'));
+  assert.match(html, /id="offer-status"[\s\S]+?<\/section>\s*<section class="fstFinale"/);
+  assert.ok(html.includes('./fst-fechamento-fluido.css'));
 });

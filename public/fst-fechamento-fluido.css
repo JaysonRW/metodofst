@@ -1,0 +1,61 @@
+/* A mesma grade da vitrine continua pela dobra. A luz da cena começa antes da junção. */
+.continuum>.offerSection{padding-bottom:clamp(32px,4.4vw,75px)}
+.continuum>.offerSection::before{
+ background:radial-gradient(ellipse at 77% 46%,#9465333d,transparent 68%);
+ mask-image:linear-gradient(transparent,#000 23%,#000 59%,transparent 98%);
+}
+.continuum>.fstFinale{position:relative;isolation:isolate}
+.finaleScene{position:absolute;z-index:-2;inset:0;pointer-events:none}
+.finaleScene::before{
+ content:"";position:absolute;inset:calc(-1 * clamp(85px,14vw,225px)) 0 0;
+ background:radial-gradient(ellipse at 82% 59%,#123438b5,transparent 65%),radial-gradient(ellipse at 33% 67%,#72502c3b,transparent 66%);
+ mask-image:linear-gradient(180deg,transparent,#000 34%,#000 69%,transparent 100%);
+}
+.finaleChart{
+ position:absolute;top:calc(-1 * clamp(24px,5vw,80px));right:0;width:86%;height:103%;opacity:.79;
+ mask-image:linear-gradient(90deg,transparent,#000 36%),linear-gradient(180deg,transparent,#000 22%,#000 72%,transparent);
+ mask-composite:intersect;
+}
+.finaleAtmosphere{
+ position:absolute;inset:-18% 0 0;opacity:.28;mix-blend-mode:screen;
+ background:url('./assets/fst-smoke.webp') center 53%/cover no-repeat;
+ mask-image:radial-gradient(ellipse at 71% 65%,#000,transparent 72%);
+}
+.finaleSculptures{position:absolute;inset:0}
+.finaleSculptures img{
+ position:absolute;display:block;max-width:none;bottom:0;object-fit:fill;
+ filter:saturate(.81);
+}
+.finaleSculptures .closingBull{
+ left:-1%;width:116%;height:101%;
+ mask-image:linear-gradient(90deg,transparent,#000 31%),linear-gradient(180deg,transparent,#000 10%,#000 74%,transparent 100%);
+ mask-composite:intersect;
+}
+.finaleSculptures .closingBear{
+ right:-2%;width:76%;height:97%;
+ mask-image:linear-gradient(180deg,transparent,#000 16%,#000 77%,transparent 100%);
+}
+.fstFinale::after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#0f1011df 0%,#101112ae 19%,#10111248 37%,transparent 52%),linear-gradient(0deg,#101112 0%,transparent 23%);
+ mask-image:linear-gradient(180deg,transparent,#000 15%,#000);
+}
+.finaleInner{min-height:clamp(440px,40vw,690px);display:flex;align-items:center;padding-block:clamp(38px,5.2vw,86px)}
+.finaleCopy{width:min(49%,650px);position:relative}
+.finaleCopy .eyebrow{margin-bottom:16px}
+.finaleCopy h2{font-size:clamp(2.15rem,4.6vw,5.35rem);letter-spacing:-.045em;line-height:.98;text-shadow:0 3px 25px #0a0b0bdc}
+.finaleCopy h2 em{color:#f2cb83}
+.finaleLead{max-width:35ch;margin:17px 0 22px;color:#f1e9dd;font-size:clamp(.95rem,1.3vw,1.12rem);line-height:1.55;text-shadow:0 2px 9px #000}
+.finaleCopy .finaleCta{gap:10px;min-height:44px;padding:8px 14px;font-size:.86rem;border-radius:8px;white-space:nowrap}
+.finaleCta .btn-icon{width:16px;height:16px;flex:0 0 16px}
+@media(max-width:700px){
+ .continuum>.offerSection{padding-bottom:26px}
+ .finaleInner{align-items:flex-start;min-height:0;padding-block:32px clamp(200px,62vw,395px)}
+ .finaleCopy{width:100%}
+ .finaleCopy h2{font-size:clamp(2rem,8vw,3.3rem)}
+ .finaleScene{inset:20% 0 0}
+ .finaleChart{top:0;width:100%;height:100%;opacity:.65;mask-image:linear-gradient(180deg,transparent,#000 33%,#000 79%,transparent)}
+ .finaleSculptures .closingBull{left:-2%;width:108%;height:clamp(230px,79vw,500px);bottom:-2%}
+ .finaleSculptures .closingBear{right:-3%;width:89%;height:clamp(225px,75vw,470px);bottom:-2%}
+ .fstFinale::after{background:linear-gradient(180deg,transparent 14%,#1011127d 39%,transparent 57%,transparent 83%,#101112)}
+}
