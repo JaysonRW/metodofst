@@ -98,3 +98,9 @@ npm run preview
 O Portal apresenta o curso e as ferramentas sem ativar checkout. A configuração
 comercial anterior fica preservada em `public/site-config.js`; ela não é
 carregada pelo Portal. O fluxo de publicação do repositório continua inalterado.
+### Mídia das demonstrações
+Os quatro cards abrem a mesma janela 3D. A mídia de cada ferramenta fica em
+dist/tool-demo-content.js. Adicione as capturas ou gravações aprovadas em
+dist/assets/ e aponte image (com imageAlt), video ou ambos (imagem como capa).
+Se a gravação tiver fala, inclua captions apontando para um arquivo WebVTT.
+Sem mídia, a janela usa um gráfico genérico claramente marcado como ilustrativo.

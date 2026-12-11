@@ -112,3 +112,15 @@
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
 }
 .actions>.btn.secondary>.btn-icon{color:#e7c184}
+
+/* Ferramentas: mesmo acabamento dourado da LP, sem simular checkout ativo. */
+.toolCard .toolCopy{display:flex;flex-direction:column;min-width:0}
+.toolOffer{margin-top:auto;padding-top:clamp(18px,2.25vw,28px);display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px}
+.toolCard .btn.toolBuy{
+ min-height:46px;max-width:100%;gap:10px;justify-content:space-between;text-align:left;
+ padding:9px 13px;border-radius:9px;font:750 .9rem/1.3 var(--body);
+}
+.toolBuy .btn-icon{width:16px;height:16px;flex:0 0 16px}
+.toolCard .btn.toolBuy:disabled{opacity:1;cursor:inherit;transform:none}
+.toolCard .btn.toolBuy:disabled::after{opacity:0}
+@media(max-width:480px){.toolOffer{align-items:flex-start;flex-direction:column}}
