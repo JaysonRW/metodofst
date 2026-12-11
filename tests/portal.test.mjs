@@ -61,3 +61,12 @@ test('the original bull and bear are together before the social footer', () => {
   assert.match(html, /id="offer-status"[\s\S]+?<\/section>\s*<section class="fstFinale"/);
   assert.ok(html.includes('./fst-fechamento-fluido.css'));
 });
+
+test('mask reveal is limited to the six content sections and preserves heading emphasis', () => {
+  const animated = [...html.matchAll(/<h2 id="([^"]+)" data-title-mask>/g)].map(([, id]) => id);
+  assert.deepEqual(animated, ['method-heading','replay-heading','tools-title','faq-title','offers-title','fst-closing-title']);
+  assert.match(html, /<em>Prática\.<\/em>/);
+  assert.ok(html.includes('./title-reveal.js'));
+  assert.ok(html.includes('./title-reveal.css'));
+  assert.ok(html.includes('./assets/lenis.min.js'));
+});

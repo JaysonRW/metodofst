@@ -1,0 +1,16 @@
+/* Keep original headings, markup emphasis, and line wrapping. */
+.titleMaskLine,.titleMaskText{display:block}
+@media(prefers-reduced-motion:no-preference){
+ [data-title-mask].titleMaskRun .titleMaskLine{
+  clip-path:inset(-.13em -.12em -.13em -.12em);
+ }
+ [data-title-mask].titleMaskRun .titleMaskText{
+  animation:fst-title-rise 680ms cubic-bezier(.18,.74,.24,1) both;
+ }
+ [data-title-mask].titleMaskRun .titleMaskLine:nth-child(2) .titleMaskText{animation-delay:95ms}
+ [data-title-mask].titleMaskRun .titleMaskLine:nth-child(3) .titleMaskText{animation-delay:190ms}
+}
+@keyframes fst-title-rise{
+ from{transform:translateY(calc(100% + .22em));opacity:.35}
+ to{transform:translateY(0);opacity:1}
+}
