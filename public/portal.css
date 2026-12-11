@@ -1,0 +1,52 @@
+.gateway{position:relative;--portal-span:clamp(440px,75svh,720px)}
+.gatewayArrival{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.gateway.has-portal{display:flow-root}
+.gateway.has-portal .gatewayHero{position:sticky;top:0;height:100svh;min-height:0}
+.gateway.has-portal::after{content:"";display:block;height:var(--portal-span);pointer-events:none}.gateway.has-portal .gatewayArrival{top:var(--portal-span)}
+.gatewayHero h1:focus{outline:none}
+.portal[hidden]{display:none}
+.portal{position:absolute;z-index:3;inset:0;isolation:isolate;overflow:hidden;outline:none;background:#0a0908;--travel:0;--settle:0;--turn:0;--lift:0;--label:1;--dim:0;--glow:1;opacity:calc(1 - var(--settle));}
+.portal[data-open="true"]{visibility:hidden;pointer-events:none}
+.portalWorld,.portalDepth,.portalSculpture,.portalFinish,.portalVignette{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.portalDepth{inset:-4%;transform:scale(calc(1 + var(--travel) * .45));background:radial-gradient(ellipse at 50% 54%,#433019a0 0%,#171208 22%,#0c0a09 44%,#070707 72%)}
+.portalPlane{position:absolute;inset:0;width:100%;height:100%;stroke:#d8a75e;stroke-opacity:.20;fill:none;opacity:calc(.58 + var(--travel) * .34)}
+.portalCandles{position:absolute;width:min(71%,1000px);height:auto;left:50%;top:43%;transform:translate(-50%,-42%);opacity:.41;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.portalRings{position:absolute;width:clamp(156px,24vw,354px);aspect-ratio:1.05;left:50%;top:48%;transform:translate(-50%,-50%) scale(calc(1 + var(--turn) * 2.8));opacity:calc(.78 * var(--glow))}
+.portalRings i{position:absolute;inset:0;border:1px solid #ddb06378;border-radius:50% 50% 3px 3px;transform:perspective(600px) rotateX(-9deg);box-shadow:0 0 23px #e8a65127,inset 0 0 22px #e8a65113}
+.portalRings i:nth-child(2){inset:10px;border-color:#f5c8844c}.portalRings i:nth-child(3){inset:20px;border-color:#b5804266}
+.portalRings b{position:absolute;bottom:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,#f4c978,transparent);box-shadow:0 0 20px 2px #ffd18555}
+.portalSculpture{inset:-2% 0;transform-origin:50% 48%;will-change:transform}
+.portalSculpture img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;mask-image:linear-gradient(0deg,#000 84%,transparent 100%)}
+.portalBull{transform:translateX(calc(var(--lift) * 3% - var(--turn) * 27%)) scale(calc(1 + var(--travel) * 1.04));}
+.portalBear{transform:translateX(calc(var(--turn) * 27% - var(--lift) * 3%)) scale(calc(1 + var(--travel) * 1.11));}
+.portalFinish{background:radial-gradient(ellipse at 50% 50%,#d1933c7a,transparent 62%);opacity:var(--dim);mix-blend-mode:screen}
+.portalVignette{background:linear-gradient(0deg,#0a0908 0%,transparent 26%,transparent 91%,#0a0908a0 100%),radial-gradient(ellipse at 50% 48%,transparent 48%,#0a0908b0 100%)}
+.portalMark{position:absolute;top:clamp(27px,10svh,114px);inset-inline:12px;text-align:center;color:#eee3cf;text-shadow:0 2px 15px #000;opacity:var(--label);transform:translateY(calc(var(--travel) * -36px));}
+.portalMark>div{font:650 .75rem/1.4 var(--mono);letter-spacing:.2em}
+.portalMark>p{font:700 clamp(48px,8vw,118px)/.9 var(--display);margin:8px auto 10px;letter-spacing:.005em}
+.portalMark .portalTraits{color:#cbbcad;letter-spacing:.12em}.portalTraits b{color:var(--gold);padding-inline:.16em}
+.portalControls{position:absolute;left:50%;bottom:max(52px,9svh);transform:translateX(-50%);display:grid;text-align:center;justify-items:center;gap:13px;white-space:nowrap;opacity:var(--label)}
+.portalHint{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.92rem;letter-spacing:.02em}
+.portalHint svg{width:15px;height:19px;color:var(--gold)}
+.portalSkip{font-size:.94rem;color:#d4c8b7;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:grid;align-items:center;padding-inline:10px}
+.portalSkip:hover,.portalSkip:focus-visible{color:var(--gold)}
+.portalControls:focus-within{opacity:1}
+@media(max-width:780px){
+  .gateway{--portal-span:clamp(260px,54svh,440px)}
+  .portalSculpture img{position:absolute;left:50%;width:150%;height:88%;top:8%;transform:translateX(-50%);object-fit:contain;object-position:center;}
+  .portalCandles{width:94%;top:47%}
+  .portalRings{top:48%;width:42vw}
+  .portalMark{top:clamp(32px,9svh,100px)}
+  .portalControls{bottom:max(42px,12svh)}
+}
+@media(max-height:660px) and (min-width:781px){
+  .gateway.has-portal .gatewayHero{height:max(570px,100svh)}
+  .portalMark{top:26px}.portalMark>p{font-size:65px}
+  .portalControls{bottom:43px}
+}
+@media(max-height:680px) and (max-width:780px){
+  .gateway.has-portal .gatewayHero{height:max(590px,100svh)}
+}
+@media(prefers-reduced-motion:reduce){.gateway.has-portal::after{display:none}.gateway.has-portal .gatewayHero{position:relative;height:auto;min-height:initial;margin-bottom:0}.gateway.has-portal .gatewayArrival{top:0}.portal{display:none!important}}
+
+.gateway.has-portal .heroScene{opacity:var(--hero-photo,0)}

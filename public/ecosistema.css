@@ -1,0 +1,59 @@
+/* A mesma linguagem do replay segue pelo site, sem tocar o portal de entrada. */
+.candleChapter{position:relative;isolation:isolate;overflow:clip}
+.sharedAtmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sharedAtmosphere .replayMesh{opacity:.59}
+.sharedAtmosphere .replayCandle{opacity:calc(var(--strength) * .72)}
+.chapterMethod .sharedAtmosphere{z-index:4}
+.chapterMethod .replayCandle-1{top:9%;right:7%;width:clamp(70px,11vw,151px)}
+.chapterMethod .replayCandle-3{bottom:-12%;left:3%}
+.chapterMethod .replayCandle-5{bottom:-13%;right:3%;opacity:.38}
+.chapterTools .sharedAtmosphere{background:radial-gradient(ellipse at 71% 39%,#4a321d68,transparent 51%),radial-gradient(ellipse at 3% 80%,#203b2e43,transparent 48%),linear-gradient(180deg,#101112,#161615 54%,#101112)}
+.chapterTools .replayCandle-2{top:3%;left:auto;right:6%;width:clamp(70px,12vw,163px)}
+.chapterTools .replayCandle-3{left:4%;bottom:-10%}
+.chapterTools .replayCandle-5{right:2%;bottom:-13%}
+.chapterFaq .sharedAtmosphere{background:radial-gradient(ellipse at 7% 60%,#3d291c59,transparent 55%),linear-gradient(#101112,#141615 55%,#101112)}
+.chapterFaq .replayCandle-1{right:1%;top:-9%}
+.chapterFaq .replayCandle-3{left:1%;bottom:-23%}
+.chapterFaq .replayCandle-5{right:-3%;bottom:-14%}
+.chapterFaq .faqList{position:relative;padding:0 17px;border:1px solid #ad8c612d;background:#101112b9;border-radius:8px}
+.chapterFaq .faqList details:last-child{border-bottom:0}
+.chapterAccess .sharedAtmosphere .replayMesh{opacity:.45}
+.chapterAccess .replayCandle-1{right:5%;top:-16%}
+.chapterAccess .replayCandle-2{left:auto;right:24%;top:-18%;width:90px}
+.chapterAccess .replayCandle-3{bottom:-26%;left:0}
+.chapterFooter .sharedAtmosphere .replayMesh{opacity:.36}
+.chapterFooter .replayCandle{width:43px;opacity:.38}
+.chapterFooter .replayCandle-2{left:auto;right:12%;top:-35px;--range:-30px}
+.chapterFooter .replayCandle-5{right:2%;bottom:-39px;--range:34px}
+.chapterTools .splitHead{margin-bottom:0}
+.toolsCarousel{--card-width:clamp(475px,54cqi,690px)}
+.toolsCarousel .methodToolbar{margin-top:clamp(21px,3.2vw,43px)}
+.toolsNote{text-align:center;margin:17px auto 0;color:#cbbeb0;font-size:.83rem}
+.toolCard{--toolTone:#61b799;min-height:380px;background:linear-gradient(142deg,#211d18,#161717 55%,#1c211d)}
+.tool-pulso{--toolTone:#e6a86c;background:linear-gradient(134deg,#292017,#171613 64%,#241c15)}
+.tool-pro{--toolTone:#f0c68e;background:linear-gradient(134deg,#2c2218,#191715 67%,#241d14)}
+.tool-vetor{--toolTone:#a7c6b2;background:linear-gradient(134deg,#252923,#141916 70%,#22261b)}
+.toolCard article{grid-template-rows:auto 1fr;align-content:start}
+.toolIllustration{position:relative;overflow:hidden;margin:clamp(13px,2.1vw,28px) clamp(14px,2.5vw,34px) 0;padding:6px 10px;border:1px solid #b0937052;border-radius:7px;background:radial-gradient(ellipse at 59% 85%,color-mix(in srgb,var(--toolTone),transparent 85%),transparent 63%),#111413}
+.toolIllustration svg{width:100%;height:clamp(120px,15vw,188px)}
+.toolCopy{padding:clamp(20px,3vw,34px) clamp(23px,3.4vw,47px) 27px}
+.toolCopy .eyebrow{color:#e8c397}
+.toolName{margin:0 0 4px;color:#f8ecdc;font:700 clamp(2.6rem,5vw,4.25rem)/.9 var(--display);letter-spacing:.004em}
+.toolCard h3{font:680 clamp(1rem,1.65vw,1.34rem)/1.3 Inter,sans-serif;max-width:none;color:#f1dbc1;letter-spacing:0;margin-top:12px}
+.toolDescription{margin:9px 0 0;max-width:53ch;color:#ddd1c2;font-size:1rem;line-height:1.53}
+@media(max-width:760px){
+ .toolsCarousel{--card-width:min(84cqi,500px)}
+ .toolCard{min-height:350px}
+ .toolIllustration{padding-inline:5px}
+ .toolIllustration svg{height:120px}
+ .toolCopy{padding:18px 18px 25px}
+ .toolName{font-size:2.85rem}
+ .toolDescription{font-size:.96rem}
+ .chapterFaq .faqList{padding-inline:11px}
+ .chapterMethod .replayCandle-1{right:-7%;top:-1%;opacity:.40}
+ .chapterMethod .replayCandle-3{left:-8%;bottom:-13%;opacity:.51}
+ .chapterTools .replayCandle-2{top:-4%;right:1%;opacity:.41}
+ .chapterFaq .replayCandle-1{right:-8%;opacity:.36}
+ .chapterAccess .replayCandle-3,.chapterFaq .replayCandle-5{opacity:.37}
+ .sharedAtmosphere .replayMesh{--square:38px}
+}

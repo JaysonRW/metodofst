@@ -1,0 +1,114 @@
+/* Lâmina Dourada: face escovada e reflexo restrito ao aro. */
+.btn.primary,.btn.secondary,.nav-cta,.continuum .flowNext{
+ position:relative;isolation:isolate;border:1px solid transparent;border-radius:5px;
+ --glint-x:50%;--glint-y:-10%;--move-x:0px;--move-y:0px;
+ transform:translate3d(var(--move-x),var(--move-y),0);
+ transition:transform .19s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,color .22s ease;
+}
+.btn.primary{
+ color:#201508;
+ background:
+  radial-gradient(ellipse 90% 98% at 37% -31%,#fff9d9b9 0%,#fff9d951 44%,transparent 73%) padding-box,
+  repeating-linear-gradient(4deg,#fff8d10e 0 1px,#4a2e3609 1px 2px,transparent 2px 4px) padding-box,
+  linear-gradient(155deg,#f5dfa6 0%,#e6b970 44%,#edc47f 52%,#cb9652 100%) padding-box,
+  linear-gradient(145deg,#fff0b4,#c08d50 54%,#f3cb89) border-box;
+ box-shadow:0 4px 13px #0006,inset 0 1px #fff5c57a,inset 0 -1px #82522444;
+}
+.btn.secondary,.nav-cta,.nav-cta:hover,.continuum .flowNext,.continuum .flowNext:hover,.continuum .flowNext:focus-visible{
+ border-color:transparent;
+ color:#f1d9b6;
+ background:radial-gradient(ellipse 95% 95% at 42% -19%,#40301c6b,transparent 73%) padding-box,
+  linear-gradient(155deg,#1f1c17,#121311 79%) padding-box,
+  linear-gradient(145deg,#dbaf72 1%,#947042 28%,#614e36 76%,#ac824e) border-box;
+ box-shadow:0 4px 13px #0005,inset 0 1px #fbdbac28;
+}
+.btn.primary::after,.btn.secondary::after,.nav-cta::after,.continuum .flowNext::after{
+ content:"";position:absolute;inset:-1px;padding:1.4px;border-radius:inherit;
+ pointer-events:none;opacity:0;transition:opacity .22s ease;
+ background:radial-gradient(ellipse 78px 29px at var(--glint-x) var(--glint-y),#fff4c6 5%,#ffda96b3 36%,transparent 100%);
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+}
+.btn.primary:focus-visible,.btn.secondary:focus-visible,.nav-cta:focus-visible,.continuum .flowNext:focus-visible{
+ outline:2px solid #ffdda1;outline-offset:4px;
+}
+@media(any-hover:hover) and (any-pointer:fine){
+ .btn.primary:hover,.btn.secondary:hover,.nav-cta:hover,.continuum .flowNext:hover,
+ .btn.primary:active,.btn.secondary:active{
+  transform:translate3d(var(--move-x),var(--move-y),0);
+ }
+ .btn.primary:hover{box-shadow:0 6px 19px #ba854c36,inset 0 1px #fffacba8,inset 0 -1px #82522444}
+ .btn.secondary:hover,.nav-cta:hover,.continuum .flowNext:hover{
+  color:#fff1d9;
+  box-shadow:0 4px 19px #dba76221,inset 0 1px #fbdbac4d;
+ }
+ .btn:hover::after,.nav-cta:hover::after,.continuum .flowNext:hover::after{opacity:1}
+}
+@media(any-hover:none),(prefers-reduced-motion:reduce){
+ .btn.primary,.btn.secondary,.nav-cta,.continuum .flowNext{transform:none;transition:none}
+ .btn:hover::after,.nav-cta:hover::after,.continuum .flowNext:hover::after{opacity:0}
+}
+
+/* Os dois CTAs principais compartilham a mesma escala e acabamento. */
+.actions:has(>.btn.primary + .btn.secondary){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);
+ width:min(100%,670px);
+}
+.actions>.btn.primary,.actions>.btn.secondary{
+ min-height:64px;justify-content:flex-start;box-sizing:border-box;text-align:left;
+ padding:10px clamp(13px,1.55vw,25px);border:2px solid transparent;border-radius:12px;
+ font-size:clamp(15px,1.45vw,20px);line-height:1.22;
+}
+.actions>.btn.primary{
+ font-family:var(--display);font-weight:800;letter-spacing:-.025em;color:#2a1a09;
+ background:
+  radial-gradient(ellipse 53% 17% at 49% -3%,#fff9d9e8 0%,#ffe6a87a 32%,transparent 92%) padding-box,
+  repeating-linear-gradient(0deg,#fff4c20b 0 1px,transparent 1px 3px) padding-box,
+  linear-gradient(126deg,#e8bc71 0%,#b88842 25%,#f0ce7f 48%,#c09149 74%,#e2b971 100%) padding-box,
+  linear-gradient(162deg,#fff1ba 2%,#e2b76c 40%,#9a682e 78%,#d6a454 100%) border-box;
+ box-shadow:0 8px 23px #ce934638,0 3px 8px #0008,inset 0 0 0 1px #fff2bd4d,inset 0 12px 17px -14px #fff9d9;
+}
+.actions>.btn.secondary{
+ font-weight:500;color:#f7f3eb;
+ background:
+  radial-gradient(ellipse 85% 78% at 75% 128%,#ac80395c,transparent 88%) padding-box,
+  linear-gradient(160deg,#2b2924 0%,#171715 52%,#241e15 100%) padding-box,
+  linear-gradient(151deg,#f2cd82 0%,#9c8050 26%,#554b3a 48%,#695639 59%,#e7ba6a 82%,#a5763d 100%) border-box;
+ box-shadow:0 8px 23px #cc994824,0 3px 8px #0008,inset 0 0 0 1px #ffe2a226,inset 0 -12px 19px -15px #ffcb69;
+}
+.actions>.btn::after{inset:-2px;padding:2px}
+@media(any-hover:hover) and (any-pointer:fine){
+ .actions>.btn.primary:hover{
+  box-shadow:0 8px 26px #d9a65d54,0 3px 8px #0008,inset 0 0 0 1px #fff2bd66,inset 0 12px 17px -14px #fff9d9;
+ }
+ .actions>.btn.secondary:hover{
+  color:#fff9ed;box-shadow:0 8px 26px #d9a65d3d,0 3px 8px #0008,inset 0 0 0 1px #ffe2a242,inset 0 -12px 19px -15px #ffcb69;
+ }
+}
+@media(max-width:540px){
+ .actions:has(>.btn.primary + .btn.secondary){grid-template-columns:minmax(0,1fr);gap:11px}
+ .actions>.btn.primary,.actions>.btn.secondary{min-height:54px;padding-inline:16px}
+}
+/* Syne é mais larga: preserva os rótulos em uma linha sem apertar a dupla. */
+.actions>.btn.primary{font-size:clamp(14px,1.24vw,17.5px)}
+@media(min-width:541px) and (max-width:700px){
+ .actions>.btn.primary,.actions>.btn.secondary{padding-inline:12px}
+}
+
+/* Letra mais discreta e ícones alinhados à direita, como no painel de referência. */
+.actions>.btn.primary,.actions>.btn.secondary{
+ justify-content:space-between;gap:8px;font-size:clamp(13px,1.08vw,15px);
+}
+.actions>.btn.primary{font-weight:800;letter-spacing:-.035em}
+.actions>.btn>.btn-icon{width:17px;height:17px;flex:0 0 17px}
+.actions>.btn.secondary{
+ background:
+  radial-gradient(ellipse 95% 88% at 75% 126%,#b086423a,transparent 93%) padding-box,
+  linear-gradient(148deg,#29272199,#10100fc2 60%,#251d12a1) padding-box;
+ backdrop-filter:blur(3px);
+}
+.actions>.btn.secondary::before{
+ content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(151deg,#f2cd82 0%,#9c8050 24%,#554b3a 46%,#695639 61%,#e7ba6a 83%,#a5763d 100%);
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+}
+.actions>.btn.secondary>.btn-icon{color:#e7c184}
