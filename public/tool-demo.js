@@ -51,10 +51,21 @@ function select(key) {
   const item=products[key];
   if (!item) return;
   title.textContent=item.name;
+  dialog.querySelector('.demoPicker').hidden=Boolean(item.mockup);
   lead.textContent=item.lead;
   for (const button of picks) button.setAttribute('aria-pressed',String(button.dataset.demoPick===key));
   display.querySelector('video')?.pause();
-  if (item.video || item.image) {
+  if (item.mockup) {
+    const img=document.createElement('img');
+    img.src=item.mockup;
+    img.alt='Ilustração conceitual: '+item.name;
+    const art=document.createElement('div');
+    art.className='eco-art eco-art--dialog';
+    art.setAttribute('style',item.frame);
+    art.append(img);
+    display.replaceChildren(art);
+    note.textContent='Ilustração conceitual · Telas, funções e valores são ilustrativos.';
+  } else if (item.video || item.image) {
     const media=document.createElement(item.video?'video':'img');
     media.src=item.video || item.image;
     if (item.video) {

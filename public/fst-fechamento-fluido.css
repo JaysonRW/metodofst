@@ -59,3 +59,27 @@
  .finaleSculptures .closingBear{right:-3%;width:89%;height:clamp(225px,75vw,470px);bottom:-2%}
  .fstFinale::after{background:linear-gradient(180deg,transparent 14%,#1011127d 39%,transparent 57%,transparent 83%,#101112)}
 }
+
+/* A grade de .continuum atravessa a junção com o FAQ por baixo da arte.
+   Dissolve a cena e o sombreado; uma faixa opaca esconderia a grade até o corte. */
+.continuum > .fstFinale{
+ --finale-fade:clamp(100px,10vw,178px);
+ --finale-enter:clamp(105px,10vw,175px);
+ --finale-blend:linear-gradient(to bottom,#000 calc(100% - var(--finale-fade)),#0009 calc(100% - var(--finale-fade) * .55),transparent 100%);
+}
+.continuum > .fstFinale .finaleScene{
+ mask-image:linear-gradient(to bottom,transparent 0,#0005 calc(var(--finale-enter) * .36),#000 var(--finale-enter),#000 calc(100% - var(--finale-fade)),#0009 calc(100% - var(--finale-fade) * .55),transparent 100%);
+}
+.continuum > .fstFinale::after{
+ background:linear-gradient(90deg,#0f1011df 0%,#101112ae 19%,#10111248 37%,transparent 52%);
+ mask-image:linear-gradient(to bottom,transparent,#000 15%),var(--finale-blend);
+ mask-composite:intersect;
+}
+@media(max-width:700px){
+ .continuum > .fstFinale{--finale-fade:clamp(72px,21vw,125px);--finale-enter:clamp(56px,17vw,100px)}
+ .continuum > .fstFinale::after{
+  background:linear-gradient(180deg,transparent 14%,#1011127d 39%,transparent 57%);
+  mask-image:var(--finale-blend);
+  mask-composite:add;
+ }
+}

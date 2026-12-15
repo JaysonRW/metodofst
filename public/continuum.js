@@ -6,11 +6,6 @@ const wicks=[...scene.querySelectorAll('[data-join]')].map((el,i)=>({
  el, target:document.getElementById(el.dataset.join), offset:i===0?110:(i%2?-18:12), direction:i%2?-1:1, y:0
 })).filter(x=>x.target);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const replay=scene.querySelector('.replayStage');
-const scenarioB=replay?.querySelector('[data-scenario="1"]');
-if(scenarioB)new MutationObserver(()=>{
- replay.dataset.scenario=scenarioB.getAttribute('aria-pressed')==='true'?'B':'A';
-}).observe(scenarioB,{attributes:true,attributeFilter:['aria-pressed']});
 let frame=0,layoutPending=true;
 function draw(){
  frame=0;

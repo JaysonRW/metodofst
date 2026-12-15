@@ -11,3 +11,8 @@
 #ecossistema .toolOffer .toolBuy>.btn-icon{width:16px;height:16px;flex:0 0 16px;max-width:16px}
 #ecossistema .toolOffer .toolBuyLabel{white-space:nowrap}
 #ecossistema .toolOffer .toolDemoTrigger>svg{width:17px;height:17px;flex:0 0 17px}
+
+/* Centraliza o par também quando a quebra natural põe um botão em cada linha. */
+@media (max-width: 760px){
+ #ecossistema .toolOffer{justify-content:center}
+}

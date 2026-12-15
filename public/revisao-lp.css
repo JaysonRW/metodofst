@@ -1,0 +1,82 @@
+/* FST · Revisão editorial e extensão do ecossistema */
+.eco-extended{margin-top:clamp(36px,6vw,95px)}
+.eco-heading{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,4vw,52px);align-items:end;padding-bottom:22px;border-bottom:1px solid #b294624f;margin-bottom:24px}
+.eco-heading h3{font:800 clamp(1.65rem,3.15vw,3rem)/1.04 var(--display);letter-spacing:-.04em;color:#f3e8d8;margin:0;max-width:18ch}
+.eco-heading>p{font-size:1rem;line-height:1.5;color:#d8d0c5;margin:0;max-width:37ch}
+.eco-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.eco-card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-width:0;border:1px solid #92714886;border-radius:14px;background:radial-gradient(ellipse at top right,#382b1c,#181819 64%);box-shadow:0 15px 32px #0005}
+.eco-card img{width:100%;height:auto;display:block;border-bottom:1px solid #a681484f;background:#191612}
+.eco-card>div:not(.eco-cover){padding:clamp(15px,1.8vw,24px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.eco-card h4{font:800 clamp(1.2rem,1.9vw,1.62rem)/1.12 var(--display);margin:5px 0 8px;color:#f4e6d1}
+.eco-card p:not(.eyebrow){font-size:1rem;line-height:1.45;margin:0 0 14px;color:#ddd4c8}
+.eco-card .toolDemoTrigger{margin-top:auto}
+.eco-card .eyebrow{margin:0;color:#eac890}
+.demoPicker[hidden]{display:none}
+.toolCard .toolIllustration img{height:100%;max-height:100%;object-fit:cover}
+.toolCard h3{font-size:clamp(1rem,1.5vw,1.32rem);line-height:1.23}
+.toolDescription{max-width:45ch}
+.routine-link,.protocol-crosslink{font-size:1rem;margin-top:24px;color:#d9cbb8}
+.routine-link a,.protocol-crosslink a{color:#edc588;text-decoration:underline;text-underline-offset:.22em}
+.offerSection .offers{grid-template-columns:minmax(0,670px)}
+.footer .risk-disclosure{font-size:.875rem;line-height:1.55;max-width:68ch}
+.fst-standalone .nav{justify-content:space-between}
+.fst-standalone main .chapterProtocol,.fst-standalone main .chapterVsl{padding-top:clamp(38px,7vw,100px)}
+.protocol-purchase{border-top:1px solid #a581595a;margin-top:24px;padding-top:19px}
+.protocol-purchase p{margin:0 0 7px}
+@media(max-width:930px){.eco-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.eco-heading,.eco-gallery{grid-template-columns:minmax(0,1fr)}.footer .risk-disclosure{order:3;width:100%}.fst-standalone .nav-cta{font-size:.8rem}}
+
+/* Seis ilustrações originais; letras e controles permanecem em HTML. */
+#completa-ecossistema{scroll-margin-top:94px}
+.eco-carousel{--card-width:min(100%,680px);--rail-pad:calc((100% - var(--card-width))/2)}
+.eco-carousel .eco-gallery{display:flex;gap:clamp(17px,3vw,42px);padding-block:6px 22px}
+.eco-carousel .eco-slide{border:1px solid transparent;border-radius:clamp(17px,2.5vw,29px);padding:clamp(15px,3.4vw,40px);background:radial-gradient(ellipse at 12% 4%,#302819,transparent 56%) padding-box,linear-gradient(145deg,#1c1c19,#121313 60%,#1a1916) padding-box,linear-gradient(135deg,#e1b86c,#635137 34%,#423928 67%,#d7ae68) border-box;box-shadow:0 20px 42px #0008,inset 0 0 24px #caa36508;min-height:0;transition:opacity .22s ease}
+.eco-carousel .eco-slide[data-current="false"]{opacity:.62}
+.eco-carousel .eco-card{display:flex;align-content:normal;box-shadow:none;border:0;border-radius:0;overflow:visible;background:none}
+.eco-art{position:relative;width:100%;aspect-ratio:var(--eco-aspect);overflow:hidden;border-radius:clamp(10px,1.65vw,17px);background:#121313;isolation:isolate}
+/* Reserva a mesma altura em todos os cards, sem desenhar outra moldura. */
+.eco-cover{display:grid;place-items:center;flex:none;width:100%;aspect-ratio:1236/574}
+.eco-cover .eco-art{width:var(--eco-fit)}
+.eco-cover .eco-art::after{content:none}
+.eco-art::after{content:"";position:absolute;inset:0;border:1px solid #ba975b58;border-radius:inherit;pointer-events:none}
+.eco-card .eco-art img,.eco-art--dialog img{position:absolute;top:0;left:0;display:block;width:var(--eco-w);max-width:none;height:auto;border:0;transform:translate(var(--eco-x),var(--eco-y))}
+.eco-card>div:not(.eco-cover){padding:clamp(17px,3vw,34px) 0 0}
+.eco-card .eyebrow{gap:12px;font:600 clamp(.75rem,1.2vw,1rem)/1.2 var(--mono);letter-spacing:.13em;color:#dcb578}
+.eco-card .eyebrow::after{content:"";width:clamp(24px,7vw,80px);height:8px;border-bottom:1px solid #b3844791;transform:skewX(-34deg) translateY(-3px);background:linear-gradient(90deg,#c8965130,transparent)}
+.eco-card h4{font-size:clamp(1.5rem,3vw,2.22rem);line-height:1.12;min-block-size:2.24em;text-wrap:balance;letter-spacing:-.035em;margin:9px 0;color:#f6f2eb}
+.eco-card p:not(.eyebrow){font-size:clamp(1rem,1.75vw,1.18rem);line-height:1.5;color:#ded8cd;min-height:3em;margin:0 0 clamp(16px,2.7vw,24px)}
+.eco-card .toolDemoTrigger{width:auto;gap:10px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#382e20,#1c1b17 74%);border:1px solid #b18e54a8;border-radius:9px;color:#f0c98c;margin-top:auto;padding:0 14px;font-size:1rem;min-height:44px}
+.eco-card .toolDemoTrigger:hover,.eco-card .toolDemoTrigger:focus-visible{background:#42301e;color:#ffe4b7;border-color:#e5b966}
+.eco-controls{width:var(--card-width);margin:0 auto;display:grid;position:relative;gap:11px;text-align:center;padding:12px 0 0;border-top:1px solid #8d71484d}
+.eco-controls .methodPosition{min-height:43px;justify-content:center;color:#e0cdb4;font-family:var(--body)}
+.eco-controls .methodNav{position:absolute;top:10px;inset-inline:0;justify-content:space-between;pointer-events:none}
+.eco-controls .methodNav button{pointer-events:auto;padding:8px;border-radius:9px;width:44px;background:#171715}
+.eco-controls .methodNav svg{width:20px;height:20px;display:block;margin:auto}
+.eco-controls .methodProgress i{width:clamp(13px,3vw,34px);height:4px;background:#625031}
+.eco-controls .methodProgress i[data-on="true"]{background:#e6b770;box-shadow:0 0 10px #dba8598c}
+.eco-disclaimer{color:#bdb2a5;margin:0;font-size:.84rem;line-height:1.5}
+.eco-art--dialog{border-radius:0}
+.demoDisplay:has(.eco-art--dialog){aspect-ratio:auto}
+.eco-carousel .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:620px){
+ .eco-carousel{--card-width:100%;--rail-pad:0px}
+ .eco-carousel .eco-gallery{padding-bottom:17px}
+ .eco-card h4{font-size:clamp(1.32rem,5.5vw,1.82rem)}
+ .eco-card p:not(.eyebrow){min-height:4.5em}
+ .eco-controls .methodPosition{padding-inline:52px}
+}
+@media(prefers-reduced-motion:reduce){.eco-carousel .eco-slide{transition:none}}
+
+/* Em telas largas, todos os títulos cabem numa linha com folga. */
+@media(min-width:1120px){.eco-card h4{min-block-size:1.12em}}
+
+/* A oferta única fica no eixo da dobra, sem centralizar a lista de benefícios. */
+@media (min-width: 900px){
+ .offerSection .accessBox{text-align:center}
+ .offerSection .accessBox>.eyebrow{justify-content:center}
+ .offerSection .accessBox>h2,.offerSection .accessText{margin-inline:auto}
+ .offerSection .offers{justify-content:center;margin-inline:auto}
+ .offerSection .offerCard{text-align:left}
+ .offerSection .offerStatus{justify-content:center}
+ .continuum>.offerSection::before{background:radial-gradient(ellipse at 50% 46%,#9465333d,transparent 68%)}
+}
